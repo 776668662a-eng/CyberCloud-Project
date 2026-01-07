@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <meta charset="UTF-8">
+    <title>اختبار {{ subject }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #000; color: #00d4ff; text-align: right; padding: 20px; }
+        .quiz-container { max-width: 800px; margin: auto; border: 1px solid #00d4ff; padding: 20px; border-radius: 10px; }
+        .question { margin-bottom: 30px; padding: 15px; border-bottom: 1px dashed #333; }
+        .question-title { font-size: 20px; color: #fff; margin-bottom: 15px; }
+        .options label { display: block; margin: 10px 0; cursor: pointer; font-size: 18px; }
+        input[type="radio"] { margin-left: 10px; }
+        button { background: #00d4ff; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; width: 100%; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>اختبار مادة: {{ subject }}</h1>
+        <form id="quizForm">
+            {% for q in questions %}
+            <div class="question">
+                <p class="question-title">
+                    <strong>س{{ loop.index }}:</strong> {{ q['question_text'] }}
+                </p>
+                <div class="options">
+                    <label><input type="radio" name="q{{ q['id'] }}" value="A"> {{ q['option_a'] }}</label>
+                    <label><input type="radio" name="q{{ q['id'] }}" value="B"> {{ q['option_b'] }}</label>
+                    <label><input type="radio" name="q{{ q['id'] }}" value="C"> {{ q['option_c'] }}</label>
+                    <label><input type="radio" name="q{{ q['id'] }}" value="D"> {{ q['option_d'] }}</label>
+                </div>
+            </div>
+            {% endfor %}
+            <button type="button" onclick="alert('تم تسليم الإجابات بنجاح!')">تسليم الاختبار</button>
+        </form>
+    </div>
+</body>
+</html>
